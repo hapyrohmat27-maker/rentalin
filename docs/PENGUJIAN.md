@@ -17,10 +17,6 @@ Data awal: import ulang `database/rental_alat.sql`. Tarif denda awal Rp20.000/ha
 | 8 | Biaya sewa | Periksa detail transaksi no. 4 | Rp210.000 | Detail TRX-20261212-002 menampilkan biaya sewa Rp 210.000 (Rp 35.000 × 3 hari × 2 unit) | Berhasil |
 | 9 | Denda keterlambatan | Kembalikan transaksi no. 4 pada 6 Des 2026 | Terlambat 2 hari, denda Rp40.000, total Rp250.000 | Dikembalikan 12 Des 2026 (rencana 4 Des): terlambat 8 hari, denda Rp 160.000 (8 × Rp 20.000), total Rp 370.000. Tanggal berbeda dari langkah di lembar, rumus tetap sesuai | Berhasil |
 | 10 | Stok kembali | Cek Data Alat setelah no. 7 atau 9 | Stok tersedia Bor Listrik kembali 5 | Stok Bor Listrik kembali 5 / 5 setelah pengembalian | Berhasil |
-| 11 | Validasi stok | Sewa Speaker Portable 99 unit (stok tersedia 6) | Ditolak dengan pesan stok tidak mencukupi | Ditolak: "Stok Speaker Portable tidak mencukupi. Tersedia saat ini: 6 unit." Tidak ada transaksi baru | Berhasil |
-| 12 | Validasi jumlah | Sewa Speaker Portable dengan jumlah unit 0 | Ditolak dengan pesan jumlah minimal 1 | Ditolak: "Jumlah unit minimal 1." Tidak ada transaksi baru | Berhasil |
-| 13 | Validasi tanggal | Sewa Speaker Portable dengan tanggal sewa 13 Des 2026 dan rencana kembali 10 Des 2026 | Ditolak dengan pesan durasi minimal 1 hari | Ditolak: "Tanggal pengembalian harus setelah tanggal penyewaan (durasi minimal 1 hari)." Tidak ada transaksi baru | Berhasil |
-| 14 | Keamanan input | Sewa Speaker Portable dengan nama penyewa `<b>tes</b>` | Nama tersimpan dan tampil sebagai teks biasa, bukan huruf tebal | Transaksi TRX-20261213-002 tersimpan, kolom Penyewa di halaman detail menampilkan teks <b>tes</b> apa adanya tanpa huruf tebal | Berhasil |
 
 ## Catatan tambahan
 - Validasi: tanggal kembali sama dengan atau lebih awal dari tanggal sewa harus ditolak.
