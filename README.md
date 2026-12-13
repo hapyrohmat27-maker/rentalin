@@ -35,6 +35,16 @@ SetEnv RENTALIN_ENV testing
 ```
 Password asli **tidak pernah** ditulis di repository. `config/database.php` ada di `.gitignore`, hanya `config/database.example.php` yang di-commit.
 
+### Hasil uji konfigurasi (12 Des 2026)
+
+| Mode | Cara mengaktifkan | Hasil yang teramati di dashboard |
+|---|---|---|
+| development | tanpa `RENTALIN_ENV` | 29 alat (7 jenis), 2 transaksi, pendapatan Rp 420.000 (database `rental_alat`) |
+| testing | `SetEnv RENTALIN_ENV testing` | 28 alat (6 jenis), 0 transaksi, pendapatan Rp 0 (database `rental_alat_test`) |
+| production | `SetEnv RENTALIN_ENV production` | "Koneksi database gagal" tanpa detail error, karena `DB_USER` dan `DB_PASS` belum diatur |
+
+Catatan: `rental_alat_test` dibuat dengan mengimpor `database/rental_alat.sql` setelah baris `CREATE DATABASE`, `CHARACTER SET`, `COLLATE`, dan `USE` dibuang. Impor langsung ke `rental_alat_test` akan berpindah ke database `rental_alat` karena adanya baris `USE`.
+
 ## Struktur Proyek
 ```
 rentalin/
